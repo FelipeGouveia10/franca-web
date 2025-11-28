@@ -1,0 +1,125 @@
+
+:root {
+    --fundo-azul: #00347F;
+    --vermelho-card: #E13C3C;
+    --branco: #ffffff;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--fundo-azul);
+    margin: 0;
+    font-family: "Georgia", "Times New Roman", serif;
+    color: var(--branco);
+}
+
+.topo {
+    position: relative;
+    height: 72px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 24px;
+    background: transparent;
+    z-index: 10;
+}
+
+.bandeira {
+    position: absolute;
+    left: 18px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 46px;
+    border-radius: 3px;
+    object-fit: cover;
+}
+
+.menu {
+    display: flex;
+    gap: 28px;
+    align-items: center;
+    font-size: 15px;
+}
+
+.menu a {
+    color: var(--branco);
+    text-decoration: none;
+    padding: 6px 4px;
+    transition: opacity .15s ease, transform .12s ease;
+    font-weight: 500;
+}
+
+.menu a:hover,
+.menu a:focus {
+    opacity: 0.9;
+    transform: translateY(-1px);
+    outline: none;
+}
+
+.menu a.ativo {
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+.centro {
+    display: flex;
+    justify-content: center;
+    padding: 20px;
+    margin-top: 36px;
+}
+
+.card {
+    background-color: var(--vermelho-card);
+    width: 55%;
+    min-width: 300px;
+    max-width: 620px;
+    padding: 36px 44px;
+    border-radius: 24px;
+    color: var(--branco);
+    text-align: center;
+}
+
+.titulo {
+    font-size: 40px;
+    font-style: italic;
+    margin-bottom: 22px;
+    line-height: 1;
+}
+
+.foto-centro {
+    width: 55%;
+    max-width: 320px;
+    border-radius: 12px;
+    margin: 0 auto 20px auto;
+    display: block;
+    object-fit: cover;
+}
+
+.texto-centro {
+    font-size: 15px;
+    line-height: 1.6;
+    text-align: justify;
+    width: 86%;
+    margin: 0 auto;
+}
+
+@media (max-width: 900px) {
+    .card { width: 78%; padding: 28px; }
+    .titulo { font-size: 34px; }
+    .menu { gap: 18px; font-size: 14px; }
+    .bandeira { left: 12px; width: 40px; }
+}
+
+@media (max-width: 560px) {
+    .topo { height: 64px; padding: 0 10px; }
+    .bandeira { width: 36px; left: 10px; }
+    .card { width: 92%; padding: 22px; border-radius: 18px; }
+    .titulo { font-size: 28px; }
+    .foto-centro { width: 84%; }
+    .texto-centro { font-size: 14px; width: 94%; }
+    .menu { gap: 12px; font-size: 13px; }
+}
